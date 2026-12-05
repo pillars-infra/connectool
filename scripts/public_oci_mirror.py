@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Mirror a reviewed union of public Helm artifacts without rebuilding versions."""
 import argparse
+import concurrent.futures
 import hashlib
 import io
 import json
@@ -9,12 +10,14 @@ from pathlib import Path
 import re
 import subprocess
 import tarfile
+import threading
 import urllib.error
 import urllib.parse
 import urllib.request
 
 DESTINATION = 'ghcr.io/pillars-infra/charts/connectool'
 SOURCES = {'ghcr.io/re8ch/charts/connectool', 'ghcr.io/among-clusters/charts/connectool'}
+REPOSITORIES = {x: x.removeprefix('ghcr.io/') for x in SOURCES | {DESTINATION}}
 DIGEST = re.compile(r'sha256:[0-9a-f]{64}')
 VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?')
 CHART_MEDIA = 'application/vnd.cncf.helm.chart.content.v1.tar+gzip'
@@ -48,21 +51,43 @@ def load_plan(path, expected):
     return plan
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ValueError('Token service redirects are refused')
+
+
+class PublicBlobRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urllib.parse.urlsplit(newurl)
+        if target.scheme != 'https' or target.hostname not in {'ghcr.io', 'pkg-containers.githubusercontent.com'} or target.port not in (None, 443) or target.username or target.password:
+            raise ValueError('Unreviewed registry redirect origin')
+        redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if urllib.parse.urlsplit(req.full_url).netloc != target.netloc:
+            for key in list(redirected.headers):
+                if key.lower() in {'authorization', 'cookie', 'proxy-authorization'}:
+                    redirected.remove_header(key)
+        return redirected
+
+
 class PublicRegistry:
     """Always read legacy artifacts anonymously; never use destination credentials."""
     def __init__(self):
         self.tokens = {}
+        self.lock = threading.Lock()
 
     def read(self, repository, path):
-        repo = repository.removeprefix('ghcr.io/')
-        if repository not in self.tokens:
-            query = urllib.parse.urlencode({'service': 'ghcr.io', 'scope': 'repository:' + repo + ':pull'})
-            with urllib.request.urlopen('https://ghcr.io/token?' + query, timeout=30) as r:
-                self.tokens[repository] = json.load(r)['token']
+        if repository not in REPOSITORIES or not re.fullmatch(r'/(?:manifests/(?:artifacthub\.io|sha256:[0-9a-f]{64})|blobs/sha256:[0-9a-f]{64})', path):
+            raise ValueError('Unreviewed public registry request')
+        repo = REPOSITORIES[repository]
+        with self.lock:
+            if repository not in self.tokens:
+                query = urllib.parse.urlencode({'service': 'ghcr.io', 'scope': 'repository:' + repo + ':pull'})
+                with urllib.request.build_opener(NoRedirect()).open('https://ghcr.io/token?' + query, timeout=30) as r:
+                    self.tokens[repository] = json.load(r)['token']
         request = urllib.request.Request('https://ghcr.io/v2/' + repo + path, headers={
             'Authorization': 'Bearer ' + self.tokens[repository],
             'Accept': 'application/vnd.oci.image.manifest.v1+json, application/vnd.oci.image.index.v1+json'})
-        with urllib.request.urlopen(request, timeout=45) as r:
+        with urllib.request.build_opener(PublicBlobRedirect()).open(request, timeout=45) as r:
             return r.read()
 
 
@@ -174,7 +199,9 @@ def main():
     args = p.parse_args()
     plan = load_plan(args.plan, args.expected_sha256)
     registry = PublicRegistry()
-    result = {'planDigest': args.expected_sha256, 'sourceVerification': [verify_source(x, registry) for x in plan['versions']]}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as workers:
+        verification = list(workers.map(lambda item: verify_source(item, registry), plan['versions']))
+    result = {'planDigest': args.expected_sha256, 'sourceVerification': verification}
     if args.apply:
         if not args.anonymous_config or json.loads(Path(args.anonymous_config).read_text()) != {'auths': {}}:
             raise ValueError('Explicit empty source credentials are required')

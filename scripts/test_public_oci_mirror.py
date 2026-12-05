@@ -44,6 +44,15 @@ class MirrorTests(unittest.TestCase):
         for name, value in [('../escape',b'hello'),('connectool/values.yaml',b'address: 10.2.3.4\n'),('connectool/key',b'-----BEGIN PRIVATE KEY-----'),('connectool/values.yaml',b'password: '+b'a'*32+b'\n')]:
             with self.assertRaises(ValueError): m.inspect_chart(chart(name,value))
 
+    def test_registry_request_and_redirect_boundaries(self):
+        for repository, path in [('ghcr.io.evil.test/chart','/manifests/artifacthub.io'),(m.DESTINATION,'/blobs/../../secret')]:
+            with self.assertRaises(ValueError):m.PublicRegistry().read(repository,path)
+        request=m.urllib.request.Request('https://ghcr.io/v2/chart/blobs/sha256:abc',headers={'Authorization':'Bearer synthetic-public-read','Cookie':'synthetic-cookie'})
+        redirected=m.PublicBlobRedirect().redirect_request(request,None,302,'Found',{},'https://pkg-containers.githubusercontent.com/blob')
+        self.assertIsNone(redirected.get_header('Authorization'));self.assertIsNone(redirected.get_header('Cookie'))
+        with self.assertRaises(ValueError):m.PublicBlobRedirect().redirect_request(request,None,302,'Found',{},'http://127.0.0.1/secret')
+        with self.assertRaises(ValueError):m.NoRedirect().redirect_request(request,None,302,'Found',{},'https://ghcr.io/token')
+
     def test_permissions_are_not_absent_tags(self):
         for message in ('403 Forbidden not found','401 Unauthorized','denied'):
             with patch.object(m.subprocess,'run',return_value=subprocess.CompletedProcess([],1,'',message)):
