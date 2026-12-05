@@ -56,6 +56,8 @@ registry addresses remain available for pinned installations.
 The `Restore public Artifact Hub source` workflow validates the reviewed
 `scripts/public-oci-backfill.json` plan and reads every source anonymously. A
 maintainer dispatches it from `main` with that exact file's `sha256:` digest.
+Use `mode=metadata` to establish the package first, set its visibility public,
+then dispatch `mode=mirror` to copy the historical versions.
 The workflow first publishes the repository metadata tag to associate the package
 with this product repository. That metadata operation is mutable and separate
 from the historical-version mirror; the workflow is not an atomic transaction.
@@ -63,7 +65,8 @@ It then checks all destination version digests before copying any chart, skips
 identical versions, rejects conflicts and permission errors, and checks each
 copied digest. Sources use an empty registry credential config.
 
-A first publication may require an owner to set the GHCR package public. Verify
+A first publication requires checking the GHCR package visibility. The mirror
+command refuses version writes until repository metadata is anonymously readable. Verify
 anonymous tag/manifest/chart-layer and `helm pull` access before enabling or
 changing the Artifact Hub source. Do not mark tracking or scanning healthy from
 a successful workflow alone. OCI repository metadata is published at the

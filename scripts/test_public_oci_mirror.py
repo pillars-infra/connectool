@@ -11,7 +11,7 @@ import public_oci_mirror as m
 
 
 def plan():
-    return {'schemaVersion': 1, 'destination': m.DESTINATION, 'chart': 'connectool', 'versions': [{'source': sorted(m.SOURCES)[0], 'version': '0.6.17', 'manifestDigest': 'sha256:'+'a'*64, 'chartDigest': 'sha256:'+'b'*64, 'chartBytes': 12}]}
+    return {'schemaVersion': 1, 'destination': m.DESTINATION, 'chart': 'connectool', 'repositoryID': '1bbd015f-2e46-494f-a2e2-a03cabbb5d31', 'versions': [{'source': sorted(m.SOURCES)[0], 'version': '0.6.17', 'manifestDigest': 'sha256:'+'a'*64, 'chartDigest': 'sha256:'+'b'*64, 'chartBytes': 12}]}
 
 
 def chart(name='connectool/Chart.yaml', body=b'name: connectool\nversion: 0.6.17\n'):
@@ -59,6 +59,15 @@ class MirrorTests(unittest.TestCase):
     def test_identical_version_does_not_copy(self):
         with patch.object(m,'destination_digest',return_value=plan()['versions'][0]['manifestDigest']),patch.object(m.subprocess,'run') as run:
             self.assertEqual(m.mirror(plan(),'empty.json')[0]['delivery'],'already-identical');run.assert_not_called()
+
+    def test_public_owner_metadata_required(self):
+        content=b'repositoryID: 1bbd015f-2e46-494f-a2e2-a03cabbb5d31\n'
+        manifest=json.dumps({'layers':[{'mediaType':'application/vnd.cncf.artifacthub.repository-metadata.layer.v1.yaml','digest':m.digest(content)}]}).encode()
+        class Registry:
+            def read(self,repo,path):return manifest if path.startswith('/manifests/') else content
+        m.verify_public_metadata(plan(),Registry())
+        wrong=plan();wrong['repositoryID']='another-owner'
+        with self.assertRaises(ValueError):m.verify_public_metadata(wrong,Registry())
 
     def test_source_verifies_manifest_config_and_layer_bytes(self):
         content=chart();config=json.dumps({'name':'connectool','version':'0.6.17'}).encode()

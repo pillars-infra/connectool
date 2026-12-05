@@ -108,6 +108,17 @@ def verify_source(item, registry):
     return {'version': item['version'], 'manifestDigest': item['manifestDigest'], 'chartDigest': item['chartDigest'], 'anonymousSourceRead': True}
 
 
+def verify_public_metadata(plan, registry):
+    manifest = json.loads(registry.read(plan['destination'], '/manifests/artifacthub.io'))
+    layers = manifest.get('layers', [])
+    if len(layers) != 1 or layers[0]['mediaType'] != 'application/vnd.cncf.artifacthub.repository-metadata.layer.v1.yaml':
+        raise ValueError('Public destination metadata shape differs')
+    layer = layers[0]
+    body = registry.read(plan['destination'], '/blobs/' + layer['digest'])
+    if digest(body) != layer['digest'] or ('repositoryID: ' + plan['repositoryID']).encode() not in body.splitlines():
+        raise ValueError('Public destination metadata ownership differs')
+
+
 def destination_digest(reference, oras='oras'):
     result = subprocess.run([oras, 'manifest', 'fetch', '--descriptor', reference], capture_output=True, text=True, timeout=60)
     if result.returncode:
@@ -167,6 +178,8 @@ def main():
     if args.apply:
         if not args.anonymous_config or json.loads(Path(args.anonymous_config).read_text()) != {'auths': {}}:
             raise ValueError('Explicit empty source credentials are required')
+        verify_public_metadata(plan, registry)
+        result['anonymousDestinationMetadataRead'] = True
         result['delivery'] = mirror(plan, args.anonymous_config, args.oras)
     Path(args.receipt).write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps({'versionsVerified': len(plan['versions']), 'applied': args.apply}))
