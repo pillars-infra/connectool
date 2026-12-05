@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "destination": "ghcr.io/pillars-infra/charts/connectool",
   "chart": "connectool",
-  "repositoryID": "1bbd015f-2e46-494f-a2e2-a03cabbb5d31",
+  "repositoryID": "8a7da0c5-5b0c-4cbd-ae5c-e18c79ead85c",
   "description": "Union of already-public historical Helm chart versions. Copy exact OCI manifests and chart layers; do not rebuild or replace existing versions.",
   "versions": [
     {
