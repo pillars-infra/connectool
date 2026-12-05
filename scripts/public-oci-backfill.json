@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "destination": "ghcr.io/pillars-infra/charts/connectool",
+  "chart": "connectool",
+  "repositoryID": "1bbd015f-2e46-494f-a2e2-a03cabbb5d31",
+  "description": "Union of already-public historical Helm chart versions. Copy exact OCI manifests and chart layers; do not rebuild or replace existing versions.",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "source": "ghcr.io/re8ch/charts/connectool",
+      "manifestDigest": "sha256:6083c3980b6018faa561a84766c2dfa73d959606af222eb2189c5d3db4acd05c",
+      "chartDigest": "sha256:0687d971976afb8bc69a5e05147a350cb79401fe4384b82feb54812b21213085",
+      "chartBytes": 2375
+    },
+    {
+      "version": "0.2.0",
+      "source": "ghcr.io/re8ch/charts/connectool",
+      "manifestDigest": "sha256:85255dfdfacb432bfb1d2a89f494627c0091c531c18120aec718b485a1766a16",
+      "chartDigest": "sha256:60ef9d99136953711b3b3bbfd3cf19321c0f9d81df429c702df7f82c5a452ae2",
+      "chartBytes": 5750
+    },
+    {
+      "version": "0.2.1",
+      "source": "ghcr.io/re8ch/charts/connectool",
+      "manifestDigest": "sha256:f6dcedc5d19ee45d0a406bc6a854e1fa438258254e1766d520e44158a9f63e3a",
+      "chartDigest": "sha256:e42632639e5e3ffd80e0b6ec5374005d41fffbd9cb5a3d89f2d7eb3b499527b0",
+      "chartBytes": 5746
+    },
+    {
+      "version": "0.2.2",
+      "source": "ghcr.io/re8ch/charts/connectool",
+      "manifestDigest": "sha256:6a3c8f08c0d96328c5b1060af178fa4866d2c74e9d282aa08b55ca61375876a2",
+      "chartDigest": "sha256:ad54e78f9f71f7f415f829243b14d3e034e083b21f72015089d970a13a24eaed",
+      "chartBytes": 5746
+    },
+    {
+      "version": "0.2.3",
+      "source": "ghcr.io/re8ch/charts/connectool",
+      "manifestDigest": "sha256:7c83504218f9f518aa23ce966fa7562ab81816bcbd083a0b3ad676a957e8cb7d",
+      "chartDigest": "sha256:4dc5af1cd70e44e9bc8e0e779513045551b802241fe825646a473546909542fe",
+      "chartBytes": 6112
+    },
+    {
+      "version": "0.2.4",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:9c781c7055aff6e063a4f4b19a5263f699268cbdb4b6522cab2bafc6f0106fa4",
+      "chartDigest": "sha256:2c4523746d31dcad8eab23799c3c0cc27db978a7b3459cf1ce8ba9277ee0b9e1",
+      "chartBytes": 7055
+    },
+    {
+      "version": "0.2.5",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:f759d92004d1608693cdfe68081633330da79b420dbc79b214cd5350ee8cbfba",
+      "chartDigest": "sha256:3adef70c1a7730742930192a9e5962654a23ac17737891d01ad88a60779ddc5b",
+      "chartBytes": 7055
+    },
+    {
+      "version": "0.3.0",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:4fbb5f6857b23e957a71a943b191e7440492b7aab2333b742107b4ab4c6a1568",
+      "chartDigest": "sha256:de087ed00bac5f5dde9592f171500954fefd9e344444cd15a40435d6359932f5",
+      "chartBytes": 7816
+    },
+    {
+      "version": "0.4.0",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:5772b515bb3b8eb6f4bb6c1d54a2b8725ccbee550e4a5892877146eee65ddaf2",
+      "chartDigest": "sha256:7f2688e6f8b9cb2028b1e14a65cfe5e8bee1aaa669cd9463c1ad1a34e40477db",
+      "chartBytes": 9762
+    },
+    {
+      "version": "0.4.1",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:b678b773d0554d4de37c37e359cc01da8113d24febe33bff0ffc737fbf18aaac",
+      "chartDigest": "sha256:4b777f53d697030b007c491ab2b5fdbe9cc57a504d0aba16870fc119257ff22c",
+      "chartBytes": 9862
+    },
+    {
+      "version": "0.4.2",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:e8dbd138136c742a3b2e2e7424e7648d98f28a160e368a526e05bf25c7459fa4",
+      "chartDigest": "sha256:d9698aa13a919babb6d9e869e55c8474e0f278e0bb75aa5f2b1d22baeb4c1cd5",
+      "chartBytes": 9928
+    },
+    {
+      "version": "0.4.3",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:e9238596bcd789ae13a6ad4cf2507b558df7d68b346f6110d8f5bf89030947fe",
+      "chartDigest": "sha256:a17baf2f450aa3efa823500eb900665a317d643038dba100a38ab3e7bfbaa8a9",
+      "chartBytes": 9939
+    },
+    {
+      "version": "0.4.4",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:f36bde08b934c4bd84c1c1c753c2af8b44e7ea4ddb0a606a4583517ea6154512",
+      "chartDigest": "sha256:5475fc1f8c44ade0aef80a3fe9763fb3d29c003e9c26eacfcb351ada1b0f77d1",
+      "chartBytes": 10202
+    },
+    {
+      "version": "0.5.0",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:90b9a7f7a96d6de2072e48eca1c104c374a76a222005b638e6bb7ed98681652b",
+      "chartDigest": "sha256:fc9c642fd4a16fbe3dc87d605c8421d42f4ce1d5456033ae971ec1c7421a3560",
+      "chartBytes": 12216
+    },
+    {
+      "version": "0.5.1",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:4004faa69b4b54247d9fe47b27f3411a7d87e35f9ffa2dcc63c2af797af09365",
+      "chartDigest": "sha256:020eee6b2780c7907e8143f7dae6643b4e625b273f27b5c3743d4b0c763ae2bc",
+      "chartBytes": 12444
+    },
+    {
+      "version": "0.5.2",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:310700e6f9f674d75614a8891deecbc08e6a673fa99aefd611e7dd1dc4f2b24c",
+      "chartDigest": "sha256:f41f5b0dc511304874bff5ecf60d1497d4b126ac33579dbf617c5d685e2ba631",
+      "chartBytes": 12688
+    },
+    {
+      "version": "0.6.0",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:db84adf8c8c68084f0f7e4363e6393b4bb3a4b35f6079d685dc9eb53c5a16a76",
+      "chartDigest": "sha256:0343ad68b7feed4592d85eab85036ffc86ef65b838b2a9c4d877cba41c3a5aaf",
+      "chartBytes": 14012
+    },
+    {
+      "version": "0.6.1",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:927ae4d52ef273300e1db8df842110af0c465a5ca0b8b440d6472bc62186bb91",
+      "chartDigest": "sha256:ff3ea70b666fae2f474d97c2c26536d8bf1f7cc2e80a62ec0ef9a939d7f5bfdf",
+      "chartBytes": 14244
+    },
+    {
+      "version": "0.6.2",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:641dfa228e885ed69061afffa50d22e36468c3bfa20bddaaba6d099f517b6aa1",
+      "chartDigest": "sha256:1bb92e268e0c3cf9e5d2cec3f608722678b7bfb303140292ffd6423f8af10a9d",
+      "chartBytes": 14343
+    },
+    {
+      "version": "0.6.5",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:5a8f7fae620e36ec0dfa6c5ab509c1c874e3055b90a2be3aae9bb21fbcc51d30",
+      "chartDigest": "sha256:18a8bedf34975a5546c4f6336b1d0ddc285c22e307415a426aa3d5759290dae1",
+      "chartBytes": 16520
+    },
+    {
+      "version": "0.6.6",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:1fc80254b036733be6bd41a55ee2d9aa2b23ddde0767092349e7ad3d481e2ea1",
+      "chartDigest": "sha256:ed48f052f4c7492c1e5abd4dcef0025df1ecc624fcefa5f2d4ff88b9052fe84f",
+      "chartBytes": 16555
+    },
+    {
+      "version": "0.6.7",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:b004390167edfbfc2d495a85a772540fab1ec95723f3d0626b875c9f35c657dc",
+      "chartDigest": "sha256:20b504288268146e87815cd7db178310bfd4dc5c9dbac010578e6e48f5696718",
+      "chartBytes": 16596
+    },
+    {
+      "version": "0.6.8",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:057ba581dac8f65246b83e069e0c875d4a732b6fe84bf2c619eb3fe1133677c7",
+      "chartDigest": "sha256:192f38b533ef3e91123c82b808eea257371ffdc8000a47b9a2f497c74b919575",
+      "chartBytes": 16632
+    },
+    {
+      "version": "0.6.9",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:0adc2a64dbca02203b209ccdc1ead08a033603df38114ca701b548a6fc94a8bf",
+      "chartDigest": "sha256:f6c5690075a1674ab7f4cd05c5ad27ff18262ed6a5af6471c7fa871025bad5fe",
+      "chartBytes": 16648
+    },
+    {
+      "version": "0.6.10",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:7b8bb90a73e9bc470c9a34f7fe3446edeb263cafdec2c3ed066052146ee6d772",
+      "chartDigest": "sha256:4b75aadb4aa45b54e943d5f58e3172e831de292742ae515812d3960711bd1a9a",
+      "chartBytes": 16671
+    },
+    {
+      "version": "0.6.11",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:5e076d929fa709be257edd9022f649e96e6406088ab90bbf1fe60494d0ac2fb7",
+      "chartDigest": "sha256:e9bd524d31d8d17fe2642456b50c6bdf8356d2605fc341dcce1f82c2773dbc42",
+      "chartBytes": 16688
+    },
+    {
+      "version": "0.6.12",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:f0005ccf77fdc614af045bcdf5a3ba9ea582340751ba20b8441d86d08f990c11",
+      "chartDigest": "sha256:acf994feeaacbd7d9e6e3dc7a4d6e9465573b13ef784533753e9f9e4772ae2c8",
+      "chartBytes": 16722
+    },
+    {
+      "version": "0.6.13",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:2bcd09ca22bcd2c2486521500602737ed659b3d8ba23b7909a9f742ebf12af0f",
+      "chartDigest": "sha256:0b5a2be7085c967a36b5b950e2da2d6545d39b9e8e9fff986145a51c04d1145b",
+      "chartBytes": 16719
+    },
+    {
+      "version": "0.6.14",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:b32c4447a6611ae0be03aeb9af3d622ec88b1586313969927c88cc0909175fc5",
+      "chartDigest": "sha256:69f11c63d702e196516548067f02f4156ae6f38e022e6ac6fcae701aaeb7cc8d",
+      "chartBytes": 16721
+    },
+    {
+      "version": "0.6.15",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:bb0c1f8c93243ac59e2892ab926f6666311e1f790c27e5f21740b1cabc2ca916",
+      "chartDigest": "sha256:513cae8f1f3e8d2881de2f851801511d048ca3aa93c37598d56f287e85f26239",
+      "chartBytes": 16722
+    },
+    {
+      "version": "0.6.16",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:1cd76d43a3beb72cc3c0aa168db01fb15de92ea9cfa0cd5c2507663ce1806fbb",
+      "chartDigest": "sha256:1c2bb724a952219419bdf11fd9185fe6ab5e4cb7a7bc4bef765ece03f8648062",
+      "chartBytes": 16719
+    },
+    {
+      "version": "0.6.17",
+      "source": "ghcr.io/among-clusters/charts/connectool",
+      "manifestDigest": "sha256:5d48ac2ba3108f269ae8dad765558c56983a67e20be9a3a8e6395706b49e6884",
+      "chartDigest": "sha256:df958ba9f691a7d7e571949e0a1581f0e48c388555496343f0c49bb2e628a89f",
+      "chartBytes": 16721
+    }
+  ]
+}
