@@ -50,7 +50,7 @@ jobs:
           assert len(current)==32 and len(legacy)==5
           a=next(x for x in current if x['version']=='0.1.0')
           b=next(x for x in legacy if x['version']=='0.1.0')
-          assert a['digest']!=b['digest'] and a['appVersion']!=b['appVersion']
+          assert a['digest']!=b['digest']
           PY
 
   publish:

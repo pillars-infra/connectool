@@ -55,6 +55,19 @@ class PagesTests(unittest.TestCase):
             self.run_update(descriptor.rsplit('=', 1)[0] + '=' + '0' * 64)
         self.assertFalse((self.destination / 'index.yaml').exists())
 
+    def test_same_numbered_different_artifacts_remain_separate(self):
+        current=self.chart('0.1.0', 'independent')
+        legacy=self.chart('0.1.0', 'legacy')
+        self.run_update(current)
+        other=self.root/'legacy-pages'
+        identity=self.root/'legacy-metadata.yml'
+        identity.write_text('repositoryID: 1bbd015f-2e46-494f-a2e2-a03cabbb5d31\n')
+        pages.update(other, [legacy], 'connectool', 'https://example.org/charts/legacy', identity)
+        a=json.loads((self.destination/'index.yaml').read_text())['entries']['connectool'][0]
+        b=json.loads((other/'index.yaml').read_text())['entries']['connectool'][0]
+        self.assertEqual(a['version'], b['version'])
+        self.assertNotEqual(a['digest'], b['digest'])
+
     def test_repository_identity_cannot_be_reassigned(self):
         self.run_update(self.chart('0.1.1'))
         self.metadata.write_text('repositoryID: 1bbd015f-2e46-494f-a2e2-a03cabbb5d31\n')
