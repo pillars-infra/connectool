@@ -1,0 +1,213 @@
+{
+  "apiVersion": "v1",
+  "generated": "2026-12-05T12:38:15.997185473Z",
+  "entries": {
+    "connectool": [
+      {
+        "name": "connectool",
+        "home": "https://gitlab.com/reachievellc/service-backend/-/tree/main/clusters/re8ch/charts/connectool",
+        "sources": [
+          "https://gitlab.com/reachievellc/service-backend"
+        ],
+        "version": "0.1.6",
+        "description": "ConnecTool packages Dex authentication, ToolHive MCP/Skill distribution, and Codex plugin registration.",
+        "keywords": [
+          "connectool",
+          "dex",
+          "toolhive",
+          "mcp",
+          "codex",
+          "skills",
+          "registry"
+        ],
+        "maintainers": [
+          {
+            "name": "RE8CH Platform",
+            "url": "https://gitlab.com/reachievellc"
+          }
+        ],
+        "apiVersion": "v2",
+        "appVersion": "1.0",
+        "annotations": {
+          "artifacthub.io/category": "ai-machine-learning",
+          "artifacthub.io/changes": "- kind: changed\n  description: CI release tooling is served from a digest-pinned internal Harbor image.\n- kind: added\n  description: Dex public PKCE client registration contracts.\n- kind: added\n  description: ToolHive OIDC, virtual MCP aggregation, and Registry source contracts.\n- kind: added\n  description: Codex marketplace metadata with a single MCP owner and reusable Skill-only plugins.\n",
+          "artifacthub.io/containsSecurityUpdates": "false",
+          "artifacthub.io/license": "Apache-2.0",
+          "artifacthub.io/links": "- name: source\n  url: https://gitlab.com/reachievellc/service-backend\n- name: support\n  url: https://gitlab.com/reachievellc/service-backend/-/issues\n",
+          "artifacthub.io/prerelease": "false"
+        },
+        "kubeVersion": ">=1.30.0-0",
+        "type": "application",
+        "urls": [
+          "https://pillars-infra.github.io/connectool/legacy/connectool-0.1.6.tgz"
+        ],
+        "created": "2026-12-05T12:38:16.00100078Z",
+        "digest": "f9b2062703b4d156a275a6430bd1e518bb99e8d83380d002598e8777ac1ed52e"
+      },
+      {
+        "name": "connectool",
+        "home": "https://gitlab.com/reachievellc/service-backend/-/tree/main/clusters/re8ch/charts/connectool",
+        "sources": [
+          "https://gitlab.com/reachievellc/service-backend"
+        ],
+        "version": "0.1.4",
+        "description": "ConnecTool packages Dex authentication, ToolHive MCP/Skill distribution, and Codex plugin registration.",
+        "keywords": [
+          "connectool",
+          "dex",
+          "toolhive",
+          "mcp",
+          "codex",
+          "skills",
+          "registry"
+        ],
+        "maintainers": [
+          {
+            "name": "RE8CH Platform",
+            "url": "https://gitlab.com/reachievellc"
+          }
+        ],
+        "apiVersion": "v2",
+        "appVersion": "1.0",
+        "annotations": {
+          "artifacthub.io/category": "ai-machine-learning",
+          "artifacthub.io/changes": "- kind: added\n  description: Dex public PKCE client registration contracts.\n- kind: added\n  description: ToolHive OIDC, virtual MCP aggregation, and Registry source contracts.\n- kind: added\n  description: Codex marketplace metadata with a single MCP owner and reusable Skill-only plugins.\n",
+          "artifacthub.io/containsSecurityUpdates": "false",
+          "artifacthub.io/license": "Apache-2.0",
+          "artifacthub.io/links": "- name: source\n  url: https://gitlab.com/reachievellc/service-backend\n- name: support\n  url: https://gitlab.com/reachievellc/service-backend/-/issues\n",
+          "artifacthub.io/prerelease": "false"
+        },
+        "kubeVersion": ">=1.30.0-0",
+        "type": "application",
+        "urls": [
+          "https://pillars-infra.github.io/connectool/legacy/connectool-0.1.4.tgz"
+        ],
+        "created": "2026-12-05T12:38:16.000490323Z",
+        "digest": "2f0ed5dd4862463630023661e2cfa54e36cc293d849174fbcb7aa027b4854fd8"
+      },
+      {
+        "name": "connectool",
+        "home": "https://gitlab.com/reachievellc/service-backend/-/tree/main/clusters/re8ch/charts/connectool",
+        "sources": [
+          "https://gitlab.com/reachievellc/service-backend"
+        ],
+        "version": "0.1.2",
+        "description": "ConnecTool packages Dex authentication, ToolHive MCP/Skill distribution, and Codex plugin registration.",
+        "keywords": [
+          "connectool",
+          "dex",
+          "toolhive",
+          "mcp",
+          "codex",
+          "skills",
+          "registry"
+        ],
+        "maintainers": [
+          {
+            "name": "RE8CH Platform",
+            "url": "https://gitlab.com/reachievellc"
+          }
+        ],
+        "apiVersion": "v2",
+        "appVersion": "1.0",
+        "annotations": {
+          "artifacthub.io/category": "ai-machine-learning",
+          "artifacthub.io/changes": "- kind: added\n  description: Dex public PKCE client registration contracts.\n- kind: added\n  description: ToolHive OIDC, virtual MCP aggregation, and Registry source contracts.\n- kind: added\n  description: Codex marketplace metadata with a single MCP owner and reusable Skill-only plugins.\n",
+          "artifacthub.io/containsSecurityUpdates": "false",
+          "artifacthub.io/license": "Apache-2.0",
+          "artifacthub.io/links": "- name: source\n  url: https://gitlab.com/reachievellc/service-backend\n- name: support\n  url: https://gitlab.com/reachievellc/service-backend/-/issues\n",
+          "artifacthub.io/prerelease": "false"
+        },
+        "kubeVersion": ">=1.30.0-0",
+        "type": "application",
+        "urls": [
+          "https://pillars-infra.github.io/connectool/legacy/connectool-0.1.2.tgz"
+        ],
+        "created": "2026-12-05T12:38:15.999913774Z",
+        "digest": "1a1214f056fa125ad2a56c1b3f4679e098ac2c08b3bf7d6af24793f26ae91971"
+      },
+      {
+        "name": "connectool",
+        "home": "https://gitlab.com/reachievellc/service-backend/-/tree/main/clusters/re8ch/charts/connectool",
+        "sources": [
+          "https://gitlab.com/reachievellc/service-backend"
+        ],
+        "version": "0.1.1",
+        "description": "ConnecTool packages Dex authentication, ToolHive MCP/Skill distribution, and Codex plugin registration.",
+        "keywords": [
+          "connectool",
+          "dex",
+          "toolhive",
+          "mcp",
+          "codex",
+          "skills",
+          "registry"
+        ],
+        "maintainers": [
+          {
+            "name": "RE8CH Platform",
+            "url": "https://gitlab.com/reachievellc"
+          }
+        ],
+        "apiVersion": "v2",
+        "appVersion": "1.0",
+        "annotations": {
+          "artifacthub.io/category": "ai-machine-learning",
+          "artifacthub.io/changes": "- kind: added\n  description: Dex public PKCE client registration contracts.\n- kind: added\n  description: ToolHive OIDC, virtual MCP aggregation, and Registry source contracts.\n- kind: added\n  description: Codex marketplace metadata with a single MCP owner and reusable Skill-only plugins.\n",
+          "artifacthub.io/containsSecurityUpdates": "false",
+          "artifacthub.io/license": "Apache-2.0",
+          "artifacthub.io/links": "- name: source\n  url: https://gitlab.com/reachievellc/service-backend\n- name: support\n  url: https://gitlab.com/reachievellc/service-backend/-/issues\n",
+          "artifacthub.io/prerelease": "false"
+        },
+        "kubeVersion": ">=1.30.0-0",
+        "type": "application",
+        "urls": [
+          "https://pillars-infra.github.io/connectool/legacy/connectool-0.1.1.tgz"
+        ],
+        "created": "2026-12-05T12:38:15.998415477Z",
+        "digest": "4b213acc5874c75dea0b462c6abdf5d05c48e3ab79f4fe708273ac66e4585602"
+      },
+      {
+        "name": "connectool",
+        "home": "https://gitlab.com/reachievellc/service-backend/-/tree/main/clusters/re8ch/charts/connectool",
+        "sources": [
+          "https://gitlab.com/reachievellc/service-backend"
+        ],
+        "version": "0.1.0",
+        "description": "ConnecTool packages Dex authentication, ToolHive MCP/Skill distribution, and Codex plugin registration.",
+        "keywords": [
+          "connectool",
+          "dex",
+          "toolhive",
+          "mcp",
+          "codex",
+          "skills",
+          "registry"
+        ],
+        "maintainers": [
+          {
+            "name": "RE8CH Platform",
+            "url": "https://gitlab.com/reachievellc"
+          }
+        ],
+        "apiVersion": "v2",
+        "appVersion": "1.0",
+        "annotations": {
+          "artifacthub.io/category": "ai-machine-learning",
+          "artifacthub.io/changes": "- kind: added\n  description: Dex public PKCE client registration contracts.\n- kind: added\n  description: ToolHive OIDC, virtual MCP aggregation, and Registry source contracts.\n- kind: added\n  description: Codex marketplace metadata with a single MCP owner and reusable Skill-only plugins.\n",
+          "artifacthub.io/containsSecurityUpdates": "false",
+          "artifacthub.io/license": "Apache-2.0",
+          "artifacthub.io/links": "- name: source\n  url: https://gitlab.com/reachievellc/service-backend\n- name: support\n  url: https://gitlab.com/reachievellc/service-backend/-/issues\n",
+          "artifacthub.io/prerelease": "false"
+        },
+        "kubeVersion": ">=1.30.0-0",
+        "type": "application",
+        "urls": [
+          "https://pillars-infra.github.io/connectool/legacy/connectool-0.1.0.tgz"
+        ],
+        "created": "2026-12-05T12:38:15.997924866Z",
+        "digest": "57f6dfdb01a915bd1787a7dc44a1bb137de15eeec06765f6e50abf05adeecf27"
+      }
+    ]
+  }
+}
