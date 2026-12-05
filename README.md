@@ -80,3 +80,28 @@ The earlier platform-integrated `connectool` entry is a separate legacy history:
 its `0.1.0` chart has different bytes and application metadata. Keep its original
 repository identity and version set separate rather than overwriting a same-name
 version while moving distribution endpoints.
+
+
+## Separate HTTP chart histories
+
+The reviewed HTTP publication keeps two complete, separately identified indexes:
+
+- Independent product: `https://pillars-infra.github.io/connectool`, Artifact Hub
+  repository `pillars-connectool`.
+- Earlier platform-integrated history:
+  `https://pillars-infra.github.io/connectool/legacy`, original Artifact Hub
+  repository `connectool`.
+
+These histories have different bytes for version `0.1.0`; they must never be
+collapsed into one index or silently replace one another. The frozen plan in
+`scripts/http-helm-history.json` binds both paths, repository identities and every
+already-public archive digest. `Publish separate Helm HTTP histories` validates
+all archive content, preserves prior index entries/digests and requires the exact
+plan digest for dispatch from `main`. An existing repository ID cannot be
+reassigned. No chart is repackaged under an old version.
+
+The owner configures this public repository's Pages source as `gh-pages` `/` once
+that branch exists. Publication requires no change to GHCR visibility policies.
+Confirm actual anonymous HTTP index/archive access and isolated `helm pull`
+before switching either Artifact Hub repository. A workflow writing `gh-pages`
+is not by itself proof that Pages or Artifact Hub has processed the result.
