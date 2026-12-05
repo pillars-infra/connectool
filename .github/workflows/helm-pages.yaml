@@ -1,0 +1,98 @@
+name: Publish separate Helm HTTP histories
+
+on:
+  pull_request:
+    paths: ['scripts/update_helm_pages.py', 'scripts/build_helm_histories.py', 'scripts/test_helm_pages.py', 'scripts/http-helm-history.json', 'public-chart-history/**', 'publication-metadata/**', '.github/workflows/helm-pages.yaml']
+  push:
+    branches: [main]
+    paths: ['scripts/update_helm_pages.py', 'scripts/build_helm_histories.py', 'scripts/test_helm_pages.py', 'scripts/http-helm-history.json', 'public-chart-history/**', 'publication-metadata/**', '.github/workflows/helm-pages.yaml']
+  workflow_dispatch:
+    inputs:
+      plan_digest:
+        description: 'Reviewed SHA256 of scripts/http-helm-history.json, including sha256: prefix'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: connectool-helm-http-histories
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+        with: {version: v4.2.3}
+      - name: Test version and repository identity preservation
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Build both exact-byte public histories and verify replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          accepted="sha256:$(sha256sum scripts/http-helm-history.json | cut -d' ' -f1)"
+          python3 scripts/build_helm_histories.py --pages "$RUNNER_TEMP/pages" \
+            --plan scripts/http-helm-history.json --expected-sha256 "$accepted"
+          sha256sum "$RUNNER_TEMP/pages/index.yaml" "$RUNNER_TEMP/pages/legacy/index.yaml" > "$RUNNER_TEMP/before.sha256"
+          python3 scripts/build_helm_histories.py --pages "$RUNNER_TEMP/pages" \
+            --plan scripts/http-helm-history.json --expected-sha256 "$accepted"
+          sha256sum --check "$RUNNER_TEMP/before.sha256"
+          python3 - "$RUNNER_TEMP/pages" <<'PY'
+          import json,sys
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          current=json.loads((root/'index.yaml').read_text())['entries']['connectool']
+          legacy=json.loads((root/'legacy/index.yaml').read_text())['entries']['connectool']
+          assert len(current)==32 and len(legacy)==5
+          a=next(x for x in current if x['version']=='0.1.0')
+          b=next(x for x in legacy if x['version']=='0.1.0')
+          assert a['digest']!=b['digest']
+          PY
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false, fetch-depth: 0}
+      - uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+        with: {version: v4.2.3}
+      - name: Accept the plan and retain every prior published file
+        env:
+          ACCEPTED_DIGEST: ${{ inputs.plan_digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = pillars-infra/connectool
+          actual="sha256:$(sha256sum scripts/http-helm-history.json | cut -d' ' -f1)"
+          test "$ACCEPTED_DIGEST" = "$actual"
+          mkdir -p pages
+          query_status=0
+          git ls-remote --exit-code --heads origin refs/heads/gh-pages > "$RUNNER_TEMP/pages-ref" || query_status=$?
+          if [ "$query_status" = 0 ]; then
+            git fetch origin gh-pages
+            git archive FETCH_HEAD | tar -x -C pages
+          elif [ "$query_status" != 2 ]; then
+            exit "$query_status"
+          fi
+          python3 scripts/build_helm_histories.py --pages pages \
+            --plan scripts/http-helm-history.json --expected-sha256 "$ACCEPTED_DIGEST"
+      - name: Publish version-preserving chart files
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./pages
+          keep_files: true
+      - name: Request the configured Pages build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null
