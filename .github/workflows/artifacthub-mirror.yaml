@@ -32,6 +32,18 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
+      - name: Install checksum-pinned official ORAS
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/oras-project/oras/releases/download/v1.4.0/oras_1.4.0_linux_amd64.tar.gz \
+            --output "$RUNNER_TEMP/oras-linux-amd64.tgz"
+          printf '%s  %s\n' d8e1dce2fd8ce996f1d901845b688eb0cf505a6082897606f053825bb47935d1 "$RUNNER_TEMP/oras-linux-amd64.tgz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/oras-bin"
+          tar -xzf "$RUNNER_TEMP/oras-linux-amd64.tgz" -C "$RUNNER_TEMP/oras-bin" oras
+          "$RUNNER_TEMP/oras-bin/oras" version
+          printf '%s\n' "$RUNNER_TEMP/oras-bin" >> "$GITHUB_PATH"
       - name: Test immutable mirror boundaries
         run: python3 -m unittest discover -s scripts -p test_public_oci_mirror.py
       - name: Verify all reviewed sources anonymously
@@ -52,8 +64,18 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
-      - uses: oras-project/setup-oras@005458ad77f1c8facd38a094e4af2e69e5607ff4 # v2.0.2
-        with: {version: '1.4.0'}
+      - name: Install checksum-pinned official ORAS
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/oras-project/oras/releases/download/v1.4.0/oras_1.4.0_linux_amd64.tar.gz \
+            --output "$RUNNER_TEMP/oras-linux-amd64.tgz"
+          printf '%s  %s\n' d8e1dce2fd8ce996f1d901845b688eb0cf505a6082897606f053825bb47935d1 "$RUNNER_TEMP/oras-linux-amd64.tgz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/oras-bin"
+          tar -xzf "$RUNNER_TEMP/oras-linux-amd64.tgz" -C "$RUNNER_TEMP/oras-bin" oras
+          "$RUNNER_TEMP/oras-bin/oras" version
+          printf '%s\n' "$RUNNER_TEMP/oras-bin" >> "$GITHUB_PATH"
       - name: Accept this exact mirror plan
         env:
           ACCEPTED_DIGEST: ${{ inputs.plan_digest }}
