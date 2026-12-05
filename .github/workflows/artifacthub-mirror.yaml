@@ -1,0 +1,79 @@
+name: Restore public Artifact Hub source
+
+on:
+  pull_request:
+    paths: ['scripts/public_oci_mirror.py', 'scripts/test_public_oci_mirror.py', 'scripts/public-oci-backfill.json', '.github/workflows/artifacthub-mirror.yaml', 'charts/connectool/artifacthub-repo.yml']
+  push:
+    branches: [main]
+    paths: ['scripts/public_oci_mirror.py', 'scripts/test_public_oci_mirror.py', 'scripts/public-oci-backfill.json', '.github/workflows/artifacthub-mirror.yaml', 'charts/connectool/artifacthub-repo.yml']
+  workflow_dispatch:
+    inputs:
+      plan_digest:
+        description: 'Reviewed SHA256 of scripts/public-oci-backfill.json, including sha256: prefix'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: connectool-public-artifacthub-mirror
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - name: Test immutable mirror boundaries
+        run: python3 -m unittest discover -s scripts -p test_public_oci_mirror.py
+      - name: Verify all reviewed sources anonymously
+        shell: bash
+        run: |
+          set -euo pipefail
+          accepted="sha256:$(sha256sum scripts/public-oci-backfill.json | cut -d' ' -f1)"
+          python3 scripts/public_oci_mirror.py --plan scripts/public-oci-backfill.json \
+            --expected-sha256 "$accepted" --receipt "$RUNNER_TEMP/public-source-readback.json"
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: oras-project/setup-oras@005458ad77f1c8facd38a094e4af2e69e5607ff4 # v2.0.2
+        with: {version: '1.4.0'}
+      - name: Accept this exact mirror plan
+        env:
+          ACCEPTED_DIGEST: ${{ inputs.plan_digest }}
+        run: |
+          test "$GITHUB_REPOSITORY" = pillars-infra/connectool
+          actual="sha256:$(sha256sum scripts/public-oci-backfill.json | cut -d' ' -f1)"
+          test "$ACCEPTED_DIGEST" = "$actual"
+      - name: Sign in with this product repository's package identity
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$GHCR_TOKEN" | oras login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Publish owner metadata and establish package association
+        working-directory: charts/connectool
+        run: |
+          oras push ghcr.io/pillars-infra/charts/connectool:artifacthub.io \
+            --annotation "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --config /dev/null:application/vnd.cncf.artifacthub.config.v1+yaml \
+            artifacthub-repo.yml:application/vnd.cncf.artifacthub.repository-metadata.layer.v1.yaml
+      - name: Preserve reviewed historical chart manifests
+        env:
+          ACCEPTED_DIGEST: ${{ inputs.plan_digest }}
+        run: |
+          printf '{"auths":{}}\n' > "$RUNNER_TEMP/anonymous-registry.json"
+          python3 scripts/public_oci_mirror.py --plan scripts/public-oci-backfill.json \
+            --expected-sha256 "$ACCEPTED_DIGEST" --apply \
+            --anonymous-config "$RUNNER_TEMP/anonymous-registry.json" \
+            --receipt "$RUNNER_TEMP/connectool-public-mirror-receipt.json"
+      - name: Read back repository metadata descriptor
+        run: oras manifest fetch --descriptor ghcr.io/pillars-infra/charts/connectool:artifacthub.io

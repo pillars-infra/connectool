@@ -14,8 +14,8 @@ MCP tools without updating a static VirtualMCPServer workload list.
 
 ```sh
 helm install connectool \
-  oci://ghcr.io/re8ch/charts/connectool \
-  --version 0.6.0 \
+  oci://ghcr.io/pillars-infra/charts/connectool \
+  --version 0.6.17 \
   --namespace connectool \
   --create-namespace \
   --values my-values.yaml
@@ -43,3 +43,30 @@ a channel never claims that a third-party directory has approved it.
 For memory-backed vMCP replicas behind load-balancing gateways, ConnecTool can
 also deploy an optional stateless `Mcp-Session-Id` router. It preserves session
 ownership across router replicas without Redis and prefers same-node upstreams.
+
+
+## Artifact Hub source maintenance
+
+The canonical public chart source is
+`oci://ghcr.io/pillars-infra/charts/connectool`. Historical chart manifests are
+mirrored from the union of their already-public release locations; versions and
+chart bytes are retained, never rebuilt under an existing version. The legacy
+registry addresses remain available for pinned installations.
+
+The `Restore public Artifact Hub source` workflow validates the reviewed
+`scripts/public-oci-backfill.json` plan and reads every source anonymously. A
+maintainer dispatches it from `main` with that exact file's `sha256:` digest.
+The workflow first publishes the repository metadata tag to associate the package
+with this product repository. That metadata operation is mutable and separate
+from the historical-version mirror; the workflow is not an atomic transaction.
+It then checks all destination version digests before copying any chart, skips
+identical versions, rejects conflicts and permission errors, and checks each
+copied digest. Sources use an empty registry credential config.
+
+A first publication may require an owner to set the GHCR package public. Verify
+anonymous tag/manifest/chart-layer and `helm pull` access before enabling or
+changing the Artifact Hub source. Do not mark tracking or scanning healthy from
+a successful workflow alone. OCI repository metadata is published at the
+`artifacthub.io` tag with Artifact Hub's documented config/layer media types.
+This workflow does not deploy products, access private platform registries,
+rebuild chart versions or move application credentials.
