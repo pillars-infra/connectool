@@ -73,3 +73,10 @@ a successful workflow alone. OCI repository metadata is published at the
 `artifacthub.io` tag with Artifact Hub's documented config/layer media types.
 This workflow does not deploy products, access private platform registries,
 rebuild chart versions or move application credentials.
+
+
+The independent chart history uses Artifact Hub repository `pillars-connectool`.
+The earlier platform-integrated `connectool` entry is a separate legacy history:
+its `0.1.0` chart has different bytes and application metadata. Keep its original
+repository identity and version set separate rather than overwriting a same-name
+version while moving distribution endpoints.
