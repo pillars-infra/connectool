@@ -10,6 +10,13 @@ gateway. It preserves the public OAuth bearer as the tenant authority, discovers
 provider revisions from tenant-core, and hot-routes stable and tenant-prefixed
 MCP tools without updating a static VirtualMCPServer workload list.
 
+`tenant-core` names a configured interface role, not a requirement to use a
+shared tenant-api process. Bind it to an independently owned Catalog runtime
+with the adopter's identity and publication authority. The current gateway
+also retains core-tool compatibility forwarding; see its exact behavior in
+[the architecture boundary](docs/architecture.md#tenant-aware-hot-discovery).
+Do not add or republish shared-core tools to repair a Catalog discovery gap.
+
 ## Install
 
 ```sh

@@ -2,13 +2,26 @@
 
 ## Tenant-aware hot discovery
 
-`catalog-gateway` is the dynamic aggregation boundary for shared tenant
+`catalog-gateway` is the dynamic aggregation boundary for tenant
 publications. It forwards the original OAuth bearer to tenant-core's
 `/internal/mcp/catalog`; tenant-core resolves the authoritative tenant rather
 than trusting a caller-provided `tenantRef`. Catalog responses are cached for at
 most 30 seconds, so a valid registry revision is visible without redeploying
-ConnecTool or tenant-api. Calls are routed from the returned tool map and tools
-outside that map are rejected before contacting a provider.
+ConnecTool or the independently operated Catalog runtime.
+
+The current implementation is a compatibility aggregate, not Catalog-only
+dispatch: `tools/list` merges core tools with Catalog tools. A Catalog read
+failure or a tool absent from the dynamic map forwards the call to core.
+That behavior does not establish Catalog registration as the exclusive call
+authority. Core still authorizes its own calls. Do not use this fallback to
+publish new services or repair discovery by changing a shared tenant-api image.
+
+`TENANT_CORE_URL` selects an interface role; it may point to an independent
+Catalog runtime or a legacy sidecar's core. These deployments have different
+failure boundaries. A public URL or a Catalog descriptor alone does not prove
+the shared runtime was retired. Any Catalog-only migration must make unknown
+tools and Catalog failures fail closed, and prove real-consumer authentication
+and route/session ownership before changing an existing consumer's behavior.
 
 Each registry revision is an atomic routing snapshot. Existing HTTP requests
 retain the snapshot they started with; later requests use the refreshed one.
