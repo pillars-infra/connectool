@@ -31,10 +31,11 @@ data:
       - name: {{ $plugin.name | quote }}
         publication: {{ $plugin.publication | quote }}
         mcpOwner: {{ $plugin.mcpOwner }}
-        skills:
-        {{- range $skill := $plugin.skills }}
-          - {{ $skill.path | quote }}
+        {{- $paths := list }}
+        {{- range $item := $plugin.skills }}
+          {{- if kindIs "string" $item }}{{ $paths = append $paths $item }}{{ else }}{{ $paths = append $paths $item.path }}{{ end }}
         {{- end }}
+        skills: {{ $paths | toJson }}
     {{- end }}
   {{- range $plugin := .Values.codex.plugins }}
   {{- if $plugin.mcpOwner }}
@@ -94,10 +95,11 @@ data:
       - name: {{ $plugin.name | quote }}
         publication: {{ $plugin.publication | quote }}
         mcpOwner: {{ $plugin.mcpOwner }}
-        skills:
-        {{- range $s := $plugin.skills }}
-          - {{ if kindIs "string" $s }}{{ $s | quote }}{{ else }}{{ $s.path | quote }}{{ end }}
+        {{- $paths := list }}
+        {{- range $item := $plugin.skills }}
+          {{- if kindIs "string" $item }}{{ $paths = append $paths $item }}{{ else }}{{ $paths = append $paths $item.path }}{{ end }}
         {{- end }}
+        skills: {{ $paths | toJson }}
     {{- end }}
   {{- range $plugin := .Values.codex.plugins }}
   {{- if $plugin.mcpOwner }}
