@@ -90,7 +90,17 @@ codex:
       publication: platform-tools
       category: Productivity
       mcpOwner: true
-      skills: [skills/platform/SKILL.md]
+      version: 1.0.0
+      skills:
+        - path: skills/platform/SKILL.md
+          content: |
+            ---
+            name: platform
+            description: Inspect the example platform through its authenticated MCP gateway.
+            ---
+            # Platform
+
+            Use this skill for read-only platform inspection.
 distribution:
   updated: "2026-09-23"
   channels:
